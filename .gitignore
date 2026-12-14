@@ -1,21 +1,4 @@
-# private project cache folder
-.architecture-cache/
-
-# Gradle cache and build outputs
-.gradle/
-build/
-
-# IntelliJ IDEA project settings
+out/
+out2/
 .idea/
-
-# Package Files (optional but recommended)
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
-
-# Logs
-*.log
+*.iml

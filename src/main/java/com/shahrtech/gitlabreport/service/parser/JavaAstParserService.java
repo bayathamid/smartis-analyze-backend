@@ -34,4 +34,27 @@ public class JavaAstParserService {
 
         return result.getResult().get();
     }
+
+    /**
+     * Tolerant parsing used by the static architecture analyzer. Repository sources are
+     * third-party files we do not control; when a file cannot be parsed (exotic syntax,
+     * truncated download, newer language features), the strict {@link #parse(String)}
+     * behavior is preserved for callers that need it, while analysis falls back to the
+     * legacy regex extractor so no endpoint evidence is silently lost.
+     */
+    public ParseResult<CompilationUnit> parseTolerant(String sourceCode) {
+        try {
+            return parser.parse(sourceCode);
+        } catch (Exception e) {
+            return new ParseResult<>(new Problem() {
+                @Override
+                public int getPosition() { return 1; }
+
+                @Override
+                public String getMessage() {
+                    return e.getClass().getSimpleName() + ": " + e.getMessage();
+                }
+            });
+        }
+    }
 }
