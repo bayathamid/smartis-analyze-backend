@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gitlab-merge-report
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+gitlab:
+  base-url: https://git.shahrtech.com
+  token: glpat-y-KN2BoUAgWzNoQx9Cy4
+  all-groups: true
+  include-subgroups: true
+  per-page: 100
+  connect-timeout-ms: 5000
+  read-timeout-ms: 30000
+
+  lifecycle:
+    sit-target-branch: sit
+    sit-source-any: true
+    sit-to-uat-source-branch: sit
+    sit-to-uat-target-branch: uat
+    uat-to-prod-source-branch: uat
+    uat-to-prod-target-branch: prod
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: WARN
+    com.shahrtech.gitlabreport: INFO
+    org.springframework: WARN
+
+architecture:
+  cache-dir: .architecture-cache
+
+gemini:
+  # Set GEMINI_API_KEY in the backend environment. Never put the key in the React app.
+  api-key: ${GEMINI_API_KEY:}
+  base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+  model: ${GEMINI_MODEL:gemini-3.6-flash}
+  max-output-tokens: ${GEMINI_MAX_OUTPUT_TOKENS:3000}
+  max-sources: ${GEMINI_MAX_SOURCES:24}
